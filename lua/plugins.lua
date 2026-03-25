@@ -16,6 +16,8 @@ require('packer').startup(function(use)
 
 	-- Movement
 	use 'phaazon/hop.nvim'
+	use 'wellle/targets.vim'
+
 	-- use 'christoomey/vim-tmux-navigator'
 	use 'nvim-telescope/telescope.nvim'
 	-- use {

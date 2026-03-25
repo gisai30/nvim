@@ -50,6 +50,12 @@ keymap.set('n', 'sj', '<C-w>j')
 keymap.set('n', 'sk', '<C-w>k')
 keymap.set('n', 'sl', '<C-w>l')
 
+--Resize windows
+keymap.set('n', '<C-Up>', ':resize +2<CR>')
+keymap.set('n', '<C-Down>', ':resize -2<CR>')
+keymap.set('n', '<C-Left>', ':vertical resize -2<CR>')
+keymap.set('n', '<C-Right>', ':vertical resize +2<CR>')
+
 -- Select all
 keymap.set('n', '<C-a>', 'gg<S-v>G')
 

@@ -61,9 +61,14 @@ vim.api.nvim_set_keymap('n', '<leader>lt', ':NvimTreeFindFileToggle <CR>', opts)
 
 -- HOP key maps, jumps in lines
 vim.api.nvim_set_keymap('n', '<leader>jw', ":HopPattern <cr>", opts)
-vim.api.nvim_set_keymap('n', '<leader>jcl', ":HopWordCurrentLine <CR>", opts)
-vim.api.nvim_set_keymap('n', '<leader>jl', ":HopLineStart <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>jl', ":HopWordCurrentLine <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>jcl', ":HopLineStart <CR>", opts)
 -- vim.api.nvim_set_keymap('n', 'fl', "<cmd>lua require'hop'.hint_patterns()<cr>", `pts)
+
+-- Prettier
+vim.api.nvim_set_keymap('n', '<leader>ff', ":Prettier <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>ww', ":Prettier <CR>", opts)
+
 
 --Telescope
 -- vim.api.nvim_set_keymap('n', '<leader>ff', ":Telescope find_files <CR>", opts)

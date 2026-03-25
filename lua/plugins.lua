@@ -52,7 +52,24 @@ require('packer').startup(function(use)
 
 	-- Autocomplete
 	use 'neovim/nvim-lspconfig' -- Configurations for Nvim LSP
-	use 'L3MON4D3/LuaSnip' -- Snippet
+	-- use 'L3MON4D3/LuaSnip' -- Snippet
+	use {
+		"L3MON4D3/LuaSnip",
+		requires = { "rafamadriz/friendly-snippets" },
+		-- config = function()
+		-- 	require("luasnip.loaders.from_vscode").lazy_load()
+
+		-- 	-- Cargar tus snippets personalizados
+        -- require("luasnip.loaders.from_vscode").lazy_load({
+            -- paths = { "~/.config/nvim/snippets" }
+        -- })
+		-- end
+	}
+
+	use {
+		"folke/todo-comments.nvim",
+		requires = "nvim-lua/plenary.nvim",
+	}
 	use 'onsails/lspkind.nvim' -- vscode-like pictograms
 	use 'hrsh7th/cmp-buffer' -- nvim-cmp source for buffer words
 	use 'hrsh7th/cmp-nvim-lsp' -- nvim-cmp source for neovim's build-in LSP

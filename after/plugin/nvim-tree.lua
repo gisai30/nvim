@@ -35,6 +35,25 @@ end
   --  ---
   --}
 
+-- Activar cursorline solo en nvim-tree
+-- vim.api.nvim_create_autocmd("FileType", {
+--   pattern = "NvimTree",
+--   callback = function()
+--     vim.cmd("setlocal cursorline") -- activa la línea del cursor solo en ese buffer
+--   end,
+-- })
+-- Forzar cursorline dentro de nvim-tree aunque sea flotante
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter", "WinEnter" }, {
+  pattern = "NvimTree_*",
+  callback = function()
+    vim.cmd("setlocal cursorline")
+  end,
+})
+-- Color de la línea seleccionada en nvim-tree
+vim.cmd [[
+	highlight! link NvimTreeCursorLine Visual
+]]
+
 -- nvim_tree.setup({})
 nvim_tree.setup {
 	on_attach = my_on_attach,
@@ -320,3 +339,4 @@ nvim_tree.setup {
     },
   },
 }
+

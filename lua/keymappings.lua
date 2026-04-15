@@ -35,8 +35,9 @@ keymap.set('n', '<leader>bd', ':bd<cr>')
 keymap.set('n', '<leader>bq', ':bd!<cr>')
 
 -- Open new Buffer + Alpha
-keymap.set('n', '<leader>t', ':tabnew | :Alpha<CR>', opts)
-keymap.set('n', '<leader>t', ':tabnew <bar> :Alpha<CR>', opts)
+keymap.set('n', '<leader>t', ':tabnew<CR>', opts)
+-- keymap.set('n', '<leader>t', ':tabnew | :Alpha<CR>', opts)
+-- keymap.set('n', '<leader>t', ':tabnew <bar> :Alpha<CR>', opts)
 -- Delete backword
 keymap.set('n', 'dw', 'vb"_d')
 

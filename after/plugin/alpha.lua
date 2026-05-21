@@ -36,7 +36,8 @@ dashboard.section.header.val = {
 [[⠀⠀⠀⠀⠀⠀⠀⠁⠢⢌⡉⠛⠶⣤⣤⣀⣀⠀⠀⠀⠀⠀⠉⠑⠂⠄⠀⣀⣀⣩⡷⠿⣦⠞⠁⠀⠄⠒⠈⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠞⣡⡴⠋⡔]],
 [[⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠒⠠⠤⠈⣉⣉⣉⠛⠛⠛⠛⠛⠛⠦⣤⠏⡠⠤⠰⡀⠳⢤⣄⣈⡑⠒⠤⠄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣤⠾⠖⢋⡡⠔⠉⠀]],
 [[⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠒⠀⠊⠀⠀⠀⠈⠐⠢⠤⢉⣙⠛⠛⠒⠶⠶⠶⢤⣤⣤⣤⣤⣤⣀⣀⣀⣀⣠⣤⣤⠤⠤⠤⠶⠖⠚⠛⣉⡡⠤⠔⠊⠁⠀⠀⠀⠀]],
-[[⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠁⠐⠒⠀⠀⠀⠀⠤⠤⠤⠤⠤⠤⠤⠤⠄⠀⠀⠒⠓⠋⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀]]
+[[⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠁⠐⠒⠀⠀⠀⠀⠤⠤⠤⠤⠤⠤⠤⠤⠄⠀⠀⠒⠓⠋⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀]],
+[[⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀								Digest              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀]]
 }	
 
 -- dashboard.section.header.val = {
@@ -98,6 +99,7 @@ dashboard.section.buttons.val = {
 	dashboard.button("g", "󰈬  Grep text", ":Telescope live_grep<CR>"),
 	dashboard.button("f", "󰈞  Find file", ":Telescope find_files<CR>"),
 	dashboard.button("r", "  Recent files", ":Telescope oldfiles<CR>"),
+	dashboard.button("t", "  Terminal", ":Lspsaga term_toggle<cr>"),
 	dashboard.button("c", "  Config", ":e $MYVIMRC<CR>"),
 	dashboard.button("q", "󰩈  Quit", ":qa<CR>"),
 }

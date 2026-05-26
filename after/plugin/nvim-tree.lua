@@ -42,17 +42,39 @@ end
 --     vim.cmd("setlocal cursorline") -- activa la línea del cursor solo en ese buffer
 --   end,
 -- })
--- Forzar cursorline dentro de nvim-tree aunque sea flotante
-vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter", "WinEnter" }, {
-  pattern = "NvimTree_*",
+-- Highlight propio para la fila del cursor en nvim-tree
+local function set_nvimtree_hl()
+  vim.api.nvim_set_hl(0, "NvimTreeCursorLine", { bg = "#45475a" }) -- surface1
+end
+set_nvimtree_hl()
+
+-- Reaplicar cuando cambie el colorscheme (lo pisa cada vez)
+vim.api.nvim_create_autocmd("ColorScheme", {
+  pattern = "*",
+  callback = set_nvimtree_hl,
+})
+
+-- Forzar cursorline dentro de la ventana de nvim-tree (flotante o no).
+-- vim.schedule difiere hasta que el float esté creado, así nvim-tree no nos pisa.
+vim.api.nvim_create_autocmd({ "BufWinEnter", "WinEnter", "FileType" }, {
+  pattern = { "NvimTree_*", "NvimTree" },
   callback = function()
-    vim.cmd("setlocal cursorline")
+    vim.schedule(function()
+      local win = vim.api.nvim_get_current_win()
+      if not vim.api.nvim_win_is_valid(win) then return end
+      local buf = vim.api.nvim_win_get_buf(win)
+      local name = vim.api.nvim_buf_get_name(buf)
+      if not (name:match("NvimTree_") or vim.bo[buf].filetype == "NvimTree") then
+        return
+      end
+      vim.wo[win].cursorline = true
+      vim.wo[win].cursorlineopt = "both"
+      -- Solo mapeamos CursorLine. Dejamos Normal/NormalFloat sin tocar
+      -- para conservar la transparencia de catppuccin.
+      vim.wo[win].winhighlight = "CursorLine:NvimTreeCursorLine"
+    end)
   end,
 })
--- Color de la línea seleccionada en nvim-tree
-vim.cmd [[
-	highlight! link NvimTreeCursorLine Visual
-]]
 
 -- nvim_tree.setup({})
 nvim_tree.setup {

@@ -46,6 +46,7 @@ require('packer').startup(function(use)
 	use 'shaunsingh/nord.nvim'
 	use 'nvim-lualine/lualine.nvim'
 	use { "catppuccin/nvim", as = "catppuccin" }
+	use "folke/tokyonight.nvim"
 	use "folke/twilight.nvim"
 
 	-- MiniMap

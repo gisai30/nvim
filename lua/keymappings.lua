@@ -98,6 +98,17 @@ vim.api.nvim_set_keymap('n', '<leader>a', ':Alpha <CR>', opts)
 -- Color theme
 keymap.set('n', '<leader>z', ':Twilight <cr>', opts)
 
+-- Toggle between tokyonight and catppuccin
+local function toggle_colorscheme()
+	local current = vim.g.colors_name or ""
+	if current:find("tokyonight") then
+		vim.cmd.colorscheme("catppuccin-macchiato")
+	else
+		vim.cmd.colorscheme("tokyonight")
+	end
+end
+keymap.set('n', '<leader>tc', toggle_colorscheme, opts)
+
 -- Lsp Saga
 -- keymap.set('n', '<leader>ls', ':Lspsaga ', opts)
 

@@ -34,6 +34,10 @@ keymap.set('n', 'nf', 'gf')
 keymap.set('n', '<leader>bd', ':bd<cr>')
 keymap.set('n', '<leader>bq', ':bd!<cr>')
 
+-- Open new Buffer + Alpha
+keymap.set('n', '<leader>t', ':tabnew<CR>', opts)
+-- keymap.set('n', '<leader>t', ':tabnew | :Alpha<CR>', opts)
+-- keymap.set('n', '<leader>t', ':tabnew <bar> :Alpha<CR>', opts)
 -- Delete backword
 keymap.set('n', 'dw', 'vb"_d')
 
@@ -47,38 +51,63 @@ keymap.set('n', 'sj', '<C-w>j')
 keymap.set('n', 'sk', '<C-w>k')
 keymap.set('n', 'sl', '<C-w>l')
 
+--Resize windows
+keymap.set('n', '<C-Up>', ':resize +2<CR>')
+keymap.set('n', '<C-Down>', ':resize -2<CR>')
+keymap.set('n', '<C-Left>', ':vertical resize -2<CR>')
+keymap.set('n', '<C-Right>', ':vertical resize +2<CR>')
+
 -- Select all
 keymap.set('n', '<C-a>', 'gg<S-v>G')
 
 --Tree
-vim.api.nvim_set_keymap('n', '<leader>t', ':NvimTreeToggle <CR>', opts)
+-- vim.api.nvim_set_keymap('n', '<leader>t', ':NvimTreeToggle <CR>', opts)
 -- vim.api.nvim_set_keymap('n', '<C-h>', ':NvimTreeToggle <CR>', opts)
 vim.api.nvim_set_keymap('n', '<C-h>', ':NvimTreeFindFileToggle <CR>', opts)
 vim.api.nvim_set_keymap('n', '<leader>lt', ':NvimTreeFindFileToggle <CR>', opts)
 
 -- HOP key maps, jumps in lines
 vim.api.nvim_set_keymap('n', '<leader>jw', ":HopPattern <cr>", opts)
-vim.api.nvim_set_keymap('n', '<leader>jcl', ":HopWordCurrentLine <CR>", opts)
-vim.api.nvim_set_keymap('n', '<leader>jl', ":HopLineStart <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>jl', ":HopWordCurrentLine <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>jcl', ":HopLineStart <CR>", opts)
 -- vim.api.nvim_set_keymap('n', 'fl', "<cmd>lua require'hop'.hint_patterns()<cr>", `pts)
 
+-- Prettier
+vim.api.nvim_set_keymap('n', '<leader>ff', ":Prettier <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>ww', ":Prettier <CR>", opts)
+
+
 --Telescope
-vim.api.nvim_set_keymap('n', '<leader>ff', ":Telescope find_files <CR>", opts)
-vim.api.nvim_set_keymap('n', '<M-p>', ":Telescope find_files <CR>", opts)
-vim.api.nvim_set_keymap('n', '<d-p>', ":Telescope find_files <CR>", opts)
+-- vim.api.nvim_set_keymap('n', '<leader>ff', ":Telescope find_files <CR>", opts)
+-- vim.api.nvim_set_keymap('n', '<M-p>', ":Telescope find_files <CR>", opts)
+-- vim.api.nvim_set_keymap('n', '<d-p>', ":Telescope find_files <CR>", opts)
 vim.api.nvim_set_keymap('n', '<leader>p', ":Telescope find_files <CR>", opts)
-vim.api.nvim_set_keymap('n', '<leader>fb', ":Telescope find_files <CR>", opts)
+-- vim.api.nvim_set_keymap('n', '<leader>fb', ":Telescope find_files <CR>", opts)
 vim.api.nvim_set_keymap('n', '<leader>fb', ":Telescope buffers <CR>", opts)
 vim.api.nvim_set_keymap('n', '<leader>s', ":Telescope current_buffer_fuzzy_find <CR>", opts)
 vim.api.nvim_set_keymap('n', '<leader>ft', ":Telescope <CR>", opts)
 vim.api.nvim_set_keymap('n', '<leader>fi', ":Telescope treesitter <CR>", opts)
+vim.api.nvim_set_keymap('n', '<leader>o', ":Telescope oldfiles <CR>", opts)
 
+--alpha
+vim.api.nvim_set_keymap('n', '<leader>a', ':Alpha <CR>', opts)
 
 -- OUTLINE
 -- vim.api.nvim_set_keymap('n', '<C-l>', ':SymbolsOutline<cr>', opts)
 
 -- Color theme
 keymap.set('n', '<leader>z', ':Twilight <cr>', opts)
+
+-- Toggle between tokyonight and catppuccin
+local function toggle_colorscheme()
+	local current = vim.g.colors_name or ""
+	if current:find("tokyonight") then
+		vim.cmd.colorscheme("catppuccin-macchiato")
+	else
+		vim.cmd.colorscheme("tokyonight")
+	end
+end
+keymap.set('n', '<leader>tc', toggle_colorscheme, opts)
 
 -- Lsp Saga
 -- keymap.set('n', '<leader>ls', ':Lspsaga ', opts)

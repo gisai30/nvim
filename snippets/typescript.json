@@ -1,0 +1,51 @@
+{
+  "TODO Comment": {
+    "prefix": "todo",
+    "body": [
+      "// TODO: $1"
+    ],
+    "description": "TODO comment"
+  },
+  "FIXME Comment": {
+    "prefix": "fixme",
+    "body": [
+      "// FIXME: $1"
+    ],
+    "description": "FIXME comment"
+  },
+  "HACK Comment": {
+    "prefix": "hack",
+    "body": [
+      "// HACK: $1"
+    ],
+    "description": "HACK comment"
+  },
+  "WARNING Comment": {
+    "prefix": "warn",
+    "body": [
+      "// WARNING: $1"
+    ],
+    "description": "WARNING comment"
+  },
+  "NOTE Comment": {
+    "prefix": "note",
+    "body": [
+      "// NOTE: $1"
+    ],
+    "description": "NOTE comment"
+  },
+  "FIX Comment": {
+    "prefix": "fix",
+    "body": [
+      "// FIX: $1"
+    ],
+    "description": "FIX comment"
+  },
+  "BUG Comment": {
+    "prefix": "bug",
+    "body": [
+      "// BUG: $1"
+    ],
+    "description": "BUG comment"
+  }
+}

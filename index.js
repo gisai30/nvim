@@ -1,4 +1,5 @@
 import './prettier.config';
+
 let hola = () => {
   console.log('Hola mundo');
   const getse = () => {
@@ -18,6 +19,7 @@ import axios from 'axios';
 function hola() {
   console.log('getsemani');
   return null;
+  console.log(12);
 }
 
 export default class Tower {
@@ -64,3 +66,5 @@ export default class Tower {
     return this.sendQuest();
   }
 }
+
+
